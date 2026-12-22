@@ -1,172 +1,81 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ули · быстрая загрузка</title>
-    
-    <link rel="icon" type="image/png" href="/icon.png">
-    <link rel="stylesheet" href="/shared.css">
-    
-    <style>
-        .main-container {
-            max-width: 620px;
-            text-align: center;
-        }
-
-        .header-title {
-            margin-bottom: 1.5rem;
-            font-size: 2rem;
-            letter-spacing: normal;
-        }
-
-        .code-badge {
-            background: #2f542f;
-            padding: 0.5rem 1rem;
-            border-radius: 40px;
-            display: inline-block;
-            margin: 1rem 0;
-            font-weight: bold;
-            color: #c7e3aa;
-            border: 2px solid #7eaf7a;
-        }
-
-        .loader {
-            width: 50px;
-            height: 50px;
-            margin: 1rem auto;
-            border: 5px solid #5a825a;
-            border-top: 5px solid #c7f0b1;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        .snail-loader {
-            font-size: 3.5rem;
-            margin: 1rem 0;
-            display: inline-block;
-            animation: snailWalk 1.5s ease-in-out infinite;
-        }
-
-        @keyframes snailWalk {
-            0% { transform: translateX(-20px) rotate(0deg); }
-            50% { transform: translateX(20px) rotate(10deg); }
-            100% { transform: translateX(-20px) rotate(0deg); }
-        }
-
-        .status-text {
-            margin: 1rem 0;
-            color: #dcedc4;
-            word-break: break-word;
-        }
-
-        .file-info {
-            background: #2e4d2e;
-            padding: 1rem;
-            border-radius: 20px;
-            margin: 1.5rem 0;
-            border: 2px solid #7eaf7a;
-        }
-
-        .file-icon {
-            font-size: 4rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .file-name {
-            font-size: 1.3rem;
-            font-weight: 700;
-            color: #fcfad6;
-            margin-bottom: 0.3rem;
-            word-break: break-all;
-        }
-
-        .file-meta {
-            color: #a0bf90;
-            margin-bottom: 0.8rem;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 0.8rem 1.5rem;
-            background: #a3c4a3;
-            color: #1b3f1b;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            margin-top: 0.5rem;
-            transition: 0.2s;
-            box-shadow: 0 5px 0 #446d44;
-        }
-
-        .button:hover {
-            background: #c3e6b3;
-            transform: translateY(-2px);
-            box-shadow: 0 7px 0 #2f542f;
-        }
-
-        .error-box {
-            background: #4c3d2e;
-            border: 4px dotted #b1c97b;
-            border-radius: 30px;
-            padding: 1.5rem;
-            margin: 1rem 0;
-            color: #ffefc0;
-        }
-
-        .error-box .big-snail {
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .footer-note {
-            margin-top: 1.5rem;
-            font-size: 0.8rem;
-            color: #8aaa7a;
-        }
-
-        .footer-note a {
-            color: #c7e0b0;
-        }
-
-        .footer-snails {
-            margin-top: 2rem;
-            font-size: 1.2rem;
-            padding-top: 1.5rem;
-        }
-    </style>
-
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Быстрая загрузка — SStore — Ули</title>
+  <link rel="icon" href="/assets/icons/folder.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/400.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/600.css">
+  <link rel="stylesheet" href="/assets/noto-sans/5.2.10/700.css">
+  <link rel="stylesheet" href="/shared.css">
+  <script src="/loading.js"></script>
+  <script src="/assets/firebase/9.23.0/firebase-app-compat.js" defer></script>
+  <script src="/assets/firebase/9.23.0/firebase-firestore-compat.js" defer></script>
 </head>
 <body>
+  <div class="uli-splash" role="status" aria-label="Загрузка страницы">
+    <img class="uli-splash-mark" src="/assets/icons/folder.svg" width="64" height="64" alt="">
+    <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="161.6" height="152.8" viewBox="0,0,161.6,152.8" class="uli-splash-orbit" aria-hidden="true"><defs><radialGradient cx="189.3" cy="180" r="30.6" gradientUnits="userSpaceOnUse" id="color-1"><stop offset="0" stop-color="#ff0000" /><stop offset="1" stop-color="#ff0000" stop-opacity="0" /></radialGradient><radialGradient cx="240.5" cy="133.4" r="30.6" gradientUnits="userSpaceOnUse" id="color-2"><stop offset="0" stop-color="#70da56" /><stop offset="1" stop-color="#70da56" stop-opacity="0" /></radialGradient><radialGradient cx="287.9" cy="179.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-3"><stop offset="0" stop-color="#0030d9" /><stop offset="1" stop-color="#0030d9" stop-opacity="0" /></radialGradient><radialGradient cx="239.5" cy="226.6" r="30.6" gradientUnits="userSpaceOnUse" id="color-4"><stop offset="0" stop-color="#be55d9" /><stop offset="1" stop-color="#be55d9" stop-opacity="0" /></radialGradient></defs><g transform="translate(-158.7,-103.8)"><g stroke="#000000" stroke-width="0" stroke-miterlimit="10"><g class="uli-splash-dot" style="--delay:0ms;--fly-x:-110vmax;--fly-y:0px"><path d="M219.9,180c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-1)" /></g><g class="uli-splash-dot" style="--delay:75ms;--fly-x:0px;--fly-y:-110vmax"><path d="M270.6,133.8c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89992,0 30.6,13.43146 30.6,30z" fill="url(#color-2)" /></g><g class="uli-splash-dot" style="--delay:150ms;--fly-x:110vmax;--fly-y:0px"><path d="M320.3,180c0,16.56854 -13.70008,30 -30.6,30c-16.89992,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-3)" /></g><g class="uli-splash-dot" style="--delay:225ms;--fly-x:0px;--fly-y:110vmax"><path d="M270.6,226.6c0,16.56854 -13.70009,30 -30.6,30c-16.89991,0 -30.6,-13.43146 -30.6,-30c0,-16.56854 13.70009,-30 30.6,-30c16.89991,0 30.6,13.43146 30.6,30z" fill="url(#color-4)" /></g></g></g></svg>
+  </div>
+  <main class="workspace workspace-narrow">
+    <nav class="top-nav" aria-label="Навигация">
+      <a href="https://uliigra2.c6t.ru/home">Все проекты</a>
+      <a href="https://uliigra2.c6t.ru/sst">SStore</a>
+    </nav>
+    <header class="project-heading">
+      <img src="/assets/icons/folder.svg" alt="" width="48" height="48">
+      <div>
+        <h1>Быстрая загрузка</h1>
+        <p>Скачивание файла из SStore по коду.</p>
+      </div>
+    </header>
+    <section class="tool-result download-panel" aria-label="Состояние загрузки">
+      <div class="code-row">
+        <span class="code-label">Код файла</span>
+        <span class="code-value" id="codeDisplay">—</span>
+      </div>
 
-<div class="main-container">
-    <div class="header-title">
-        <span>🐌</span>
-        <span>БЫСТРАЯ ЗАГРУЗКА</span>
-        <span>🐌</span>
-    </div>
+      <div class="download-status" id="statusRow">
+        <span class="short-link-orbit" id="loader" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <p id="statusText" role="status">Поиск файла...</p>
+      </div>
 
-    <div class="code-badge" id="codeDisplay">загрузка...</div>
-    
-    <div class="loader" id="loader"></div>
-    <div class="snail-loader">🐌</div>
-    <div class="status-text" id="statusText">поиск файла...</div>
+      <div class="progress-bar" id="progressBar" aria-hidden="true" hidden>
+        <div id="progressFill"></div>
+      </div>
 
-    <div id="fileInfo" class="file-info" style="display: none;"></div>
-    <div id="errorBox" class="error-box" style="display: none;"></div>
+      <div id="fileInfo" class="file-card" hidden>
+        <div class="file-card-head">
+          <div class="file-ext" id="fileExt">FILE</div>
+          <div class="file-details">
+            <h2 class="file-name" id="fileName"></h2>
+            <p class="file-meta" id="fileMeta"></p>
+          </div>
+        </div>
+        <div class="tool-actions">
+          <a id="downloadLink" class="tool-link primary" download>Скачать файл</a>
+        </div>
+      </div>
 
-    <div class="footer-note">файлообменник ули 🐌 <a href="https://uliigra2.c6t.ru/sst">uliigra2.c6t.ru/sst</a></div>
+      <div id="errorBox" class="error-panel" role="alert" hidden>
+        <strong id="errorTitle"></strong>
+        <p id="errorDesc"></p>
+        <div class="tool-actions">
+          <a class="tool-link" href="https://uliigra2.c6t.ru/sst">Открыть SStore</a>
+        </div>
+      </div>
+    </section>
+    <footer class="page-footer">
+      Файлообменник Ули — <a href="https://uliigra2.c6t.ru/sst">uliigra2.c6t.ru/sst</a>
+    </footer>
+    <noscript><p class="page-footer">Для скачивания файла нужен JavaScript.</p></noscript>
+  </main>
 
-    <div class="footer-snails">
-        <span>🐌</span><span>🐌💚</span><span>🐌</span><span>🐚</span>
-    </div>
-</div>
-
-<script>
-    const firebaseConfig = {
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const firebaseConfig = {
         apiKey: "AIzaSyCWQ3cuVf3J18WHoIncw5EarAhCnhZWB6E",
         authDomain: "sstore-a5e9a.firebaseapp.com",
         projectId: "sstore-a5e9a",
@@ -174,112 +83,111 @@
         messagingSenderId: "810731138634",
         appId: "1:810731138634:web:f9fccc44b9a3f6956640b3",
         measurementId: "G-H4L4QQD1T9"
-    };
+      };
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.firestore();
-    db.settings({ experimentalAutoDetectLongPolling: true });
+      const loader = document.getElementById('loader');
+      const statusRow = document.getElementById('statusRow');
+      const statusText = document.getElementById('statusText');
+      const progressBar = document.getElementById('progressBar');
+      const progressFill = document.getElementById('progressFill');
+      const fileInfo = document.getElementById('fileInfo');
+      const fileExt = document.getElementById('fileExt');
+      const fileNameEl = document.getElementById('fileName');
+      const fileMetaEl = document.getElementById('fileMeta');
+      const downloadLink = document.getElementById('downloadLink');
+      const errorBox = document.getElementById('errorBox');
+      const errorTitle = document.getElementById('errorTitle');
+      const errorDesc = document.getElementById('errorDesc');
+      const codeDisplay = document.getElementById('codeDisplay');
 
-    const loader = document.getElementById('loader');
-    const snailLoader = document.querySelector('.snail-loader');
-    const statusText = document.getElementById('statusText');
-    const fileInfo = document.getElementById('fileInfo');
-    const errorBox = document.getElementById('errorBox');
-    const codeDisplay = document.getElementById('codeDisplay');
+      let lastBlobUrl = null;
 
-    let autoDownloaded = false;
-    let lastBlobUrl = null;
-
-    function getCode() {
+      function getCode() {
         const params = new URLSearchParams(window.location.search);
         const code = params.get('code');
         return code ? code.trim().toUpperCase() : '';
-    }
+      }
 
-    function sleep(ms) {
+      function sleep(ms) {
         return new Promise(resolve => setTimeout(resolve, ms));
-    }
+      }
 
-    function formatSize(bytes) {
-        if (bytes === 0) return '0 B';
+      function formatSize(bytes) {
+        if (!bytes) return '0 B';
         const k = 1024;
         const sizes = ['B', 'KB', 'MB', 'GB'];
-        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        const i = Math.min(sizes.length - 1, Math.floor(Math.log(bytes) / Math.log(k)));
         return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
-    }
+      }
 
-    function getFileIcon(filename) {
-        const ext = filename.split('.').pop()?.toLowerCase() || '';
-        const icons = {
-            'pdf': '📄', 'doc': '📝', 'docx': '📝', 'txt': '📃',
-            'jpg': '🖼️', 'jpeg': '🖼️', 'png': '🖼️', 'gif': '🖼️', 'svg': '🖼️', 'webp': '🖼️',
-            'mp4': '🎬', 'avi': '🎬', 'mov': '🎬', 'mkv': '🎬',
-            'mp3': '🎵', 'wav': '🎵', 'flac': '🎵',
-            'zip': '📦', 'rar': '📦', '7z': '📦', 'tar': '📦', 'gz': '📦',
-            'exe': '⚙️', 'msi': '⚙️', 'apk': '📱', 'iso': '💿',
-            'json': '📊', 'xml': '📊', 'csv': '📊',
-            'py': '🐍', 'js': '📜', 'html': '🌐', 'css': '🎨', 'java': '☕',
-            'sb3': '🎮', 'sb2': '🎮'
-        };
-        return icons[ext] || '📎';
-    }
+      function getExtensionLabel(filename) {
+        const parts = String(filename || '').split('.');
+        if (parts.length < 2) return 'FILE';
+        const ext = parts.pop().trim().toUpperCase();
+        if (!ext || ext.length > 5) return 'FILE';
+        return ext;
+      }
 
-    function base64ToUint8Array(base64) {
+      function base64ToUint8Array(base64) {
         const binary = atob(base64);
         const bytes = new Uint8Array(binary.length);
         for (let i = 0; i < binary.length; i++) {
-            bytes[i] = binary.charCodeAt(i);
+          bytes[i] = binary.charCodeAt(i);
         }
         return bytes;
-    }
+      }
 
-    function showError(html) {
-        loader.style.display = 'none';
-        snailLoader.style.display = 'none';
-        statusText.textContent = 'файл не скачан';
-        errorBox.style.display = 'block';
-        errorBox.innerHTML = html;
-    }
+      function stopLoader() {
+        loader.hidden = true;
+        statusRow.classList.add('idle');
+      }
 
-    function tryClosePage() {
+      function showError(title, desc) {
+        stopLoader();
+        progressBar.hidden = true;
+        statusText.textContent = 'Файл не скачан.';
+        errorTitle.textContent = title;
+        errorDesc.textContent = desc;
+        errorBox.hidden = false;
+      }
+
+      function tryClosePage() {
         try {
-            window.open('', '_self');
-            window.close();
+          window.open('', '_self');
+          window.close();
         } catch (e) {
-            window.location.replace('about:blank');
+          window.location.replace('about:blank');
         }
-    }
+      }
 
-    function startDownload(fileData, chunks) {
+      function startDownload(fileData, chunks) {
         const totalLength = chunks.reduce((sum, c) => sum + c.length, 0);
         const fullFile = new Uint8Array(totalLength);
         let offset = 0;
         for (const chunk of chunks) {
-            fullFile.set(chunk, offset);
-            offset += chunk.length;
+          fullFile.set(chunk, offset);
+          offset += chunk.length;
         }
 
         const blob = new Blob([fullFile], { type: fileData.mimeType || 'application/octet-stream' });
         if (lastBlobUrl) URL.revokeObjectURL(lastBlobUrl);
         lastBlobUrl = URL.createObjectURL(blob);
+
         const name = fileData.name || 'файл';
         const size = fileData.size || totalLength;
-        const icon = getFileIcon(name);
         const uploadedAt = fileData.uploadedAt?.toDate?.() || new Date();
         const dateStr = uploadedAt.toLocaleDateString('ru-RU') + ' ' +
-            uploadedAt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+          uploadedAt.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 
-        loader.style.display = 'none';
-        snailLoader.style.display = 'none';
-        statusText.textContent = 'файл найден! загрузка начинается...';
+        stopLoader();
+        progressFill.style.width = '100%';
 
-        fileInfo.style.display = 'block';
-        fileInfo.innerHTML = `
-            <div class="file-icon">${icon}</div>
-            <div class="file-name">${name}</div>
-            <div class="file-meta">${formatSize(size)} · ${dateStr}</div>
-            <a href="${lastBlobUrl}" download="${name}" class="button">⬇️ скачать файл</a>
-        `;
+        fileExt.textContent = getExtensionLabel(name);
+        fileNameEl.textContent = name;
+        fileMetaEl.textContent = `${formatSize(size)} · ${dateStr}`;
+        downloadLink.href = lastBlobUrl;
+        downloadLink.download = name;
+        fileInfo.hidden = false;
 
         const a = document.createElement('a');
         a.href = lastBlobUrl;
@@ -287,87 +195,92 @@
         document.body.appendChild(a);
         a.click();
         a.remove();
-        autoDownloaded = true;
 
-        statusText.textContent = '✅ загрузка началась! страница закрывается...';
+        statusText.textContent = 'Загрузка началась. Если окно не закрылось автоматически, его можно закрыть вручную.';
         setTimeout(tryClosePage, 2000);
-    }
+      }
 
-    async function downloadByCode(code) {
+      async function downloadByCode(db, code) {
         try {
-            const fileSnapshot = await db.collection('files')
-                .where('code', '==', code)
-                .limit(1)
-                .get();
+          const fileSnapshot = await db.collection('files')
+            .where('code', '==', code)
+            .limit(1)
+            .get();
 
-            if (fileSnapshot.empty) {
-                showError(`<span class="big-snail">🐌❓</span><strong>файл с кодом «${code}» не найден</strong><br>проверьте ссылку или попросите ссылку заново`);
-                return;
-            }
-
-            const fileDoc = fileSnapshot.docs[0];
-            const fileData = fileDoc.data();
-            const totalChunks = fileData.totalChunks || 0;
-            const name = fileData.name || 'файл';
-
-            if (totalChunks === 0) {
-                throw new Error('Файл поврежден');
-            }
-
-            statusText.textContent = `загружаем куски ${name} (0/${totalChunks})...`;
-
-            const chunks = new Array(totalChunks).fill(null);
-            const BATCH = 10;
-            let loaded = 0;
-
-            for (let start = 0; start < totalChunks; start += BATCH) {
-                const end = Math.min(start + BATCH, totalChunks);
-                const tasks = [];
-                for (let i = start; i < end; i++) {
-                    tasks.push(
-                        db.collection('file_chunks')
-                            .where('fileCode', '==', code)
-                            .where('chunkIndex', '==', i)
-                            .limit(1)
-                            .get()
-                            .then(snapshot => {
-                                if (snapshot.empty) {
-                                    throw new Error(`кусок ${i + 1}/${totalChunks} не найден`);
-                                }
-                                chunks[i] = base64ToUint8Array(snapshot.docs[0].data().data);
-                            })
-                    );
-                }
-                await Promise.all(tasks);
-                loaded += tasks.length;
-                statusText.textContent = `загружаем куски ${name} (${loaded}/${totalChunks})...`;
-                await sleep(20);
-            }
-
-            startDownload(fileData, chunks);
-        } catch (error) {
-            console.error('Download error:', error);
-            showError(`<span class="big-snail">🐌🍂</span><strong>ошибка загрузки</strong><br>${error.message || 'попробуйте позже'}`);
-        }
-    }
-
-    function init() {
-        const code = getCode();
-        if (code) {
-            codeDisplay.textContent = 'код: ' + code;
-        } else {
-            codeDisplay.textContent = 'код не указан';
-        }
-
-        if (!code) {
-            showError(`<span class="big-snail">🐌🤔</span><strong>код файла не указан</strong><br>используйте формат: /d?code=КОД`);
+          if (fileSnapshot.empty) {
+            showError(
+              `Файл с кодом «${code}» не найден`,
+              'Проверьте ссылку или попросите отправителя прислать её заново.'
+            );
             return;
+          }
+
+          const fileData = fileSnapshot.docs[0].data();
+          const totalChunks = fileData.totalChunks || 0;
+          const name = fileData.name || 'файл';
+
+          if (totalChunks === 0) {
+            throw new Error('Файл повреждён.');
+          }
+
+          progressBar.hidden = false;
+          progressFill.style.width = '0%';
+          statusText.textContent = `Загрузка «${name}» (0/${totalChunks})...`;
+
+          const chunks = new Array(totalChunks).fill(null);
+          const BATCH = 10;
+          let loaded = 0;
+
+          for (let start = 0; start < totalChunks; start += BATCH) {
+            const end = Math.min(start + BATCH, totalChunks);
+            const tasks = [];
+            for (let i = start; i < end; i++) {
+              tasks.push(
+                db.collection('file_chunks')
+                  .where('fileCode', '==', code)
+                  .where('chunkIndex', '==', i)
+                  .limit(1)
+                  .get()
+                  .then(snapshot => {
+                    if (snapshot.empty) {
+                      throw new Error(`Часть ${i + 1}/${totalChunks} не найдена.`);
+                    }
+                    chunks[i] = base64ToUint8Array(snapshot.docs[0].data().data);
+                  })
+              );
+            }
+            await Promise.all(tasks);
+            loaded += tasks.length;
+            progressFill.style.width = `${Math.round((loaded / totalChunks) * 100)}%`;
+            statusText.textContent = `Загрузка «${name}» (${loaded}/${totalChunks})...`;
+            await sleep(20);
+          }
+
+          startDownload(fileData, chunks);
+        } catch (error) {
+          console.error('Download error:', error);
+          showError('Ошибка загрузки', error.message || 'Попробуйте позже.');
         }
+      }
 
-        downloadByCode(code);
-    }
+      const code = getCode();
+      codeDisplay.textContent = code || 'не указан';
 
-    window.onload = init;
-</script>
+      if (!code) {
+        showError('Код файла не указан', 'Используйте формат ссылки: /d?code=КОД');
+        return;
+      }
+
+      if (typeof firebase === 'undefined') {
+        showError('Не удалось подключиться', 'Проверьте соединение и обновите страницу.');
+        return;
+      }
+
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      db.settings({ experimentalAutoDetectLongPolling: true });
+      downloadByCode(db, code);
+    });
+  </script>
 </body>
 </html>
